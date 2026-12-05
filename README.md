@@ -71,6 +71,16 @@ python3 scripts/make-assets.py
 - 배포 후 HTTPS 주소에서 접속하면 안드로이드 크롬은 설치 배너, 아이폰 사파리는
   `공유 → 홈 화면에 추가`로 앱처럼 설치됩니다.
 
+## 통합 플랫폼 링크 (2026-12-05)
+홈페이지의 「운용프로그램 들어가기」·「로그인」·「대리점 라이선스」 버튼은 통합 플랫폼으로 연결됩니다.
+
+- 로그인: https://moaon-invest-viewer.vercel.app/login
+- 회원가입 / 대리점 라이선스: https://moaon-invest-viewer.vercel.app/signup (대리점: `?type=agency`)
+- 회원 대시보드·정산: https://moaon-invest-viewer.vercel.app/dashboard
+- 대리점 대시보드: https://moaon-invest-viewer.vercel.app/agency
+
+앱 주소가 바뀌면 `index.html` 의 `moaon-invest-viewer.vercel.app` 를 한 번에 바꾸면 됩니다(5곳).
+
 ## 아직 정해지지 않은 것
 
 - **이용권 요금**: 사장님 지시에 따라 금액은 넣지 않았습니다. 카드 틀(1·3·6·12개월)만 잡아 두고
