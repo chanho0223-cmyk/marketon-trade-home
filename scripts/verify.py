@@ -109,7 +109,7 @@ def audit(page, errors, width, height, label, shots):
 
     report["history_button"] = page.evaluate(
         """() => {
-            const VIEWER = 'https://moaon-invest-viewer.vercel.app/dashboard?market=kiwoom&tab=long';
+            const VIEWER = 'https://moaon-invest-viewer.vercel.app/login';
             return [...document.querySelectorAll('a.btn-history')].map(a => {
               const r = a.getBoundingClientRect();
               return {text: a.textContent.replace(/\\s+/g, ' ').trim(), href: a.href, target: a.target,
@@ -118,6 +118,24 @@ def audit(page, errors, width, height, label, shots):
                       visible: r.width > 0 && r.height > 0 && getComputedStyle(a).visibility !== 'hidden',
                       hrefOk: a.href === VIEWER};
             });
+        }"""
+    )
+
+    report["unified_button"] = page.evaluate(
+        """() => {
+            const UNIFIED = 'https://moaon-invest-viewer.vercel.app';
+            const hero = document.querySelector('.hero-actions a.btn-unified');
+            const note = document.querySelector('.unified-note');
+            const all = [...document.querySelectorAll('a[href="' + UNIFIED + '"]')];
+            const r = hero ? hero.getBoundingClientRect() : null;
+            return {
+              hero: hero ? {text: hero.textContent.replace(/\\s+/g, ' ').trim(),
+                            href: hero.getAttribute('href'),
+                            w: Math.round(r.width), h: Math.round(r.height),
+                            visible: r.width > 0 && r.height > 0} : null,
+              note: note ? note.textContent.replace(/\\s+/g, ' ').trim() : null,
+              total_links_to_unified: all.length
+            };
         }"""
     )
 
