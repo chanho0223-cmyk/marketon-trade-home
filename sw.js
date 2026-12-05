@@ -1,5 +1,5 @@
 /* MARKETON TRADE — 오프라인 캐시 (정적 사이트) */
-var CACHE = "marketon-trade-v1.0.4";
+var CACHE = "marketon-trade-v1.0.5";
 var ASSETS = [
   "./",
   "./index.html",

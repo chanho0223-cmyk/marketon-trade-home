@@ -136,6 +136,99 @@
     });
   }
 
+  /* --------------------------------------------------------------- 공유하기 */
+  var SHARE_TITLE = "마켓온 트레이드 (MARKETON TRADE) | AI 분석으로 더 체계적인 매매";
+  var SHARE_TEXT =
+    "AI 분석으로 더 체계적인 매매 — 키움 국내주식·업비트·바이낸스 선물 통합 AI 자동매매 + 폰 뷰어";
+  var SHARE_URL = "https://chanho0223-cmyk.github.io/marketon-trade-home/";
+  var SHARE_DONE = "안내 문구와 주소가 복사됐어요. 카카오톡에 붙여넣어 보내세요";
+  var COPY_DONE = "주소가 복사됐어요. 붙여넣어 보내면 됩니다";
+  var COPY_FAIL = "복사가 안 됐어요. 아래 주소를 길게 눌러 복사해 주세요\n" + SHARE_URL;
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-on");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove("is-on");
+    }, 3000);
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      area.style.left = "-1000px";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      var copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (e) {
+        copied = false;
+      }
+      document.body.removeChild(area);
+      if (copied) resolve();
+      else reject(new Error("copy-failed"));
+    });
+  }
+
+  function copyShareMessage() {
+    copyToClipboard(SHARE_TEXT + "\n" + SHARE_URL)
+      .then(function () {
+        showToast(SHARE_DONE);
+      })
+      .catch(function () {
+        showToast(COPY_FAIL);
+      });
+  }
+
+  function shareApp() {
+    if (navigator.share) {
+      navigator
+        .share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL })
+        .catch(function (err) {
+          /* 사용자가 공유 창을 닫은 경우에는 알리지 않는다 */
+          if (err && err.name === "AbortError") return;
+          copyShareMessage();
+        });
+      return;
+    }
+    /* PC 등 공유 시트가 없는 환경: 소개 문구 + 주소를 복사 */
+    copyShareMessage();
+  }
+
+  function copyPageUrl() {
+    copyToClipboard(SHARE_URL)
+      .then(function () {
+        showToast(COPY_DONE);
+      })
+      .catch(function () {
+        showToast(COPY_FAIL);
+      });
+  }
+
+  document.addEventListener("click", function (ev) {
+    var target = ev.target;
+    if (!target || typeof target.closest !== "function") return;
+    var btn = target.closest("[data-share]");
+    if (!btn) return;
+    var kind = btn.getAttribute("data-share");
+    if (kind === "app") shareApp();
+    else if (kind === "url") copyPageUrl();
+  });
+
   /* --------------------------------------------------------------- 헤더 상태 */
   var header = document.querySelector(".site-header");
   var onScroll = function () {
