@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>마켓온 트레이드 | AI 자동매매 · 선물·업비트·주식</title>
+  <meta name="description" content="AI 분석으로 더 체계적인 매매. 본인 API 키로 PC에서 24시간 실행하고 휴대폰 뷰어로 실시간 자산을 확인하는 통합 AI 자동매매 소프트웨어, 마켓온 트레이드." />
+  <meta name="theme-color" content="#020B26" />
+  <meta name="application-name" content="마켓온 트레이드" />
+  <meta name="apple-mobile-web-app-title" content="마켓온트레이드" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="마켓온 트레이드 | AI 자동매매" />
+  <meta property="og:description" content="선물 · 업비트 · 주식 — AI 분석으로 더 체계적인 매매. PC 24시간 가동, 폰에서는 조회만." />
+  <meta property="og:image" content="assets/img/icon-512.png" />
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preload" href="assets/img/splash-small.webp" as="image" type="image/webp" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- ================= 시작 화면 (모바일·PWA) ================= -->
+  <div id="splash" class="splash" hidden>
+    <img src="assets/img/splash.webp" alt="마켓온 트레이드 시작 화면" class="splash-img" />
+    <span class="splash-hint">화면을 탭하면 바로 시작합니다</span>
+  </div>
+
+  <!-- ================= 헤더 ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="마켓온 트레이드 홈">
+        <img class="brand-mark" src="assets/img/icon-180.png" alt="" width="40" height="40" />
+        <span class="brand-text">
+          <strong>마켓온 트레이드</strong>
+          <small>MARKETON TRADE</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="주요 섹션">
+        <a href="#features">핵심기능</a>
+        <a href="#markets">3대 시장</a>
+        <a href="#viewer">폰 뷰어</a>
+        <a href="#pricing">이용권/문의</a>
+        <a class="nav-call" href="tel:01025730260">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h2.5l1.6 4-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4 1.6v2.5A2.6 2.6 0 0 1 17.4 19C10.5 18.6 5.4 13.5 5 6.6A2.6 2.6 0 0 1 6.6 3Z"/></svg>
+          <span>010-2573-0260</span>
+        </a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= 히어로 ================= -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span>AI 자동매매 · PC 24시간 무인 가동</p>
+          <h1>
+            AI 분석으로<br />
+            더 <span class="grad">체계적인 매매</span>
+          </h1>
+          <p class="hero-markets"><span>선물</span><i></i><span>업비트</span><i></i><span>주식</span></p>
+          <p class="hero-desc">
+            본인 API 키로 PC에서 24시간 실행하고, 휴대폰 뷰어로 실시간 자산을 확인하는
+            <strong>통합 AI 자동매매 소프트웨어</strong>입니다.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:01025730260">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h2.5l1.6 4-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4 1.6v2.5A2.6 2.6 0 0 1 17.4 19C10.5 18.6 5.4 13.5 5 6.6A2.6 2.6 0 0 1 6.6 3Z"/></svg>
+              도입·이용권 문의 <em>010-2573-0260</em>
+            </a>
+            <a class="btn btn-ghost" href="#markets">
+              프로그램 구성 보기
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+
+          <ul class="hero-chips">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8 7 10 4-2 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>본인 계좌에서 실행</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>API 키는 PC에만 보관</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>폰은 조회 전용</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-label="마켓온 트레이드 앱 미리보기">
+          <div class="phone phone-hero">
+            <div class="phone-screen">
+              <img src="assets/img/splash.webp" alt="마켓온 트레이드 앱 시작 화면" class="phone-img" width="900" height="1599" />
+            </div>
+            <span class="phone-notch" aria-hidden="true"></span>
+          </div>
+          <div class="float-card float-top" aria-hidden="true">
+            <span class="pulse"></span>
+            <div><strong>24H 무인 가동</strong><small>PC 절전 방지</small></div>
+          </div>
+          <div class="float-card float-bottom" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg>
+            <div><strong>5초 동기화</strong><small>PC → 폰 자동 갱신</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="stat-strip">
+          <li><strong>3</strong><span>국내주식 · 업비트 · 선물</span></li>
+          <li><strong>24<em>h</em></strong><span>PC 무인 자동 가동</span></li>
+          <li><strong>5<em>초</em></strong><span>폰 뷰어 자동 동기화</span></li>
+          <li><strong>100<em>%</em></strong><span>내 계좌 · 내 API 키</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 핵심기능 ================= -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">CORE FEATURES</p>
+          <h2>매매의 <span class="grad">반복 작업</span>을 자동으로</h2>
+          <p class="lead">종목 발굴부터 주문, 손절, 기록까지 — 사람이 지켜보지 않아도 같은 규칙으로 움직입니다.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="icon-tile tile-cyan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M9.5 19V5M15 19v-7M20.5 19v-3"/><path d="m4 6 5-3 5 4 6-4"/></svg>
+            </span>
+            <h3>AI 점수 포착</h3>
+            <p>조건검색으로 후보를 추린 뒤 AI 점수로 한 번 더 걸러, 매매 후보를 좁혀서 잡습니다.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon-tile tile-blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9l-2-2M20 17h-9l2 2"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/></svg>
+            </span>
+            <h3>자동 주문 실행</h3>
+            <p>분할 매수·분할 매도, 호가 추격까지 정해 둔 규칙대로 주문합니다.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon-tile tile-gold">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8 7 10 4-2 7-5.6 7-10V6l-7-3Z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+            </span>
+            <h3>리스크 자동 관리</h3>
+            <p>손절·트레일링 스톱·본절 보호로 수익은 지키고 손실은 제한합니다.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon-tile tile-blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 12l3-3 2 2 4-4"/></svg>
+            </span>
+            <h3>24시간 무인 가동</h3>
+            <p>Windows PC에서 절전을 막고 계속 실행. 장 마감 후에도 다음 장을 준비합니다.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon-tile tile-cyan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            </span>
+            <h3>초고속 마켓 레이더</h3>
+            <p>업비트 전체 마켓을 빠르게 훑어 움직임이 큰 종목을 놓치지 않습니다.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon-tile tile-gold">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/><path d="M3 9a9 9 0 0 1 0 6M21 9a9 9 0 0 0 0 6"/></svg>
+            </span>
+            <h3>폰 뷰어 동기화</h3>
+            <p>PC가 올린 상태를 5초마다 받아 총자산·손익·보유종목을 폰에서 확인합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3대 시장 ================= -->
+    <section class="section section-alt" id="markets">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">3 MARKETS · ONE SYSTEM</p>
+          <h2>세 시장을 <span class="grad">하나의 화면</span>에서</h2>
+          <p class="lead">국내주식 · 코인 현물 · 코인 선물. 시장마다 다른 매매 규칙을 각각의 프로그램으로 운영합니다.</p>
+        </div>
+
+        <div class="market-grid">
+          <article class="market-card m-blue">
+            <header>
+              <span class="market-tag">국내주식</span>
+              <span class="market-num">01</span>
+            </header>
+            <h3>키움증권</h3>
+            <p class="market-sub">조건검색 + AI 점수로 종목을 포착하고, 정해진 익절·손절 규칙으로 자동 매매합니다.</p>
+            <ul>
+              <li>조건검색 · AI 점수 포착</li>
+              <li>분할 익절 자동 실행</li>
+              <li>트레일링 스톱 수익 보호</li>
+              <li>손절 라인 자동 청산</li>
+              <li>종목별 매매 기록 저장</li>
+            </ul>
+            <footer><span>키움증권 API</span><span>PC 프로그램</span></footer>
+          </article>
+
+          <article class="market-card m-cyan">
+            <header>
+              <span class="market-tag">코인 현물</span>
+              <span class="market-num">02</span>
+            </header>
+            <h3>업비트</h3>
+            <p class="market-sub">전체 마켓을 빠르게 훑어 급등 흐름을 포착하고, 호가·잔량을 보고 진입합니다.</p>
+            <ul>
+              <li>전체 마켓 초고속 레이더</li>
+              <li>호가 추격 · 잔량비 필터</li>
+              <li>본절 보호 자동 전환</li>
+              <li>물타기(분할 매수) 자동화</li>
+              <li>평단 · 수익률 실시간 표시</li>
+            </ul>
+            <footer><span>업비트 API</span><span>PC 프로그램</span></footer>
+          </article>
+
+          <article class="market-card m-gold">
+            <header>
+              <span class="market-tag">코인 선물</span>
+              <span class="market-num">03</span>
+            </header>
+            <h3>바이낸스 선물</h3>
+            <p class="market-sub">롱·숏 양방향을 함께 보며, 손실을 최소화하는 쪽으로 포지션을 관리합니다.</p>
+            <ul>
+              <li>롱 / 숏 양방향 포착</li>
+              <li>레버리지 · 증거금 관리</li>
+              <li>물타기 · 구출 로직</li>
+              <li>손실 최소화 우선 청산</li>
+              <li>ROE · 청산가 실시간 표시</li>
+            </ul>
+            <footer><span>바이낸스 선물 API</span><span>PC 프로그램</span></footer>
+          </article>
+        </div>
+
+        <p class="market-note">
+          세 프로그램은 <strong>각각 별도로 설치·운영</strong>되며, 같은 아이디로 폰 뷰어 한 곳에서 모두 확인할 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= PC + 폰 뷰어 ================= -->
+    <section class="section" id="viewer">
+      <div class="container viewer-inner">
+        <div class="viewer-visual">
+          <div class="phone phone-viewer" role="img" aria-label="휴대폰 투자 뷰어 화면 예시">
+            <div class="phone-screen viewer-ui">
+              <div class="vu-top">
+                <span class="vu-brand"><i></i>마켓온 트레이드</span>
+                <span class="vu-live"><i></i>LIVE</span>
+              </div>
+              <div class="vu-tabs">
+                <span class="on">국내주식</span><span>업비트</span><span>선물</span>
+              </div>
+              <div class="vu-asset">
+                <small>총자산</small>
+                <strong>₩ 12,480,000</strong>
+                <span class="vu-delta">평가손익 +0.0%</span>
+              </div>
+              <div class="vu-stats">
+                <div><small>승률</small><b>68%</b></div>
+                <div><small>보유종목</small><b>3</b></div>
+                <div><small>오늘 거래</small><b>4</b></div>
+              </div>
+              <div class="vu-list">
+                <div class="vu-row"><span>보유 A</span><div class="vu-bar"><i style="width:72%"></i></div><b>+2.4%</b></div>
+                <div class="vu-row"><span>보유 B</span><div class="vu-bar"><i style="width:48%"></i></div><b>-0.8%</b></div>
+                <div class="vu-row"><span>보유 C</span><div class="vu-bar"><i style="width:61%"></i></div><b>+1.1%</b></div>
+              </div>
+              <div class="vu-history">
+                <div class="vu-h-title">거래 기록</div>
+                <div class="vu-h-row"><span>09:12</span><b>매수</b><span class="vu-h-name">A 종목</span><em>10주</em></div>
+                <div class="vu-h-row"><span>10:04</span><b class="sell">매도</b><span class="vu-h-name">A 종목</span><em>10주</em></div>
+              </div>
+              <div class="vu-sync"><span class="pulse"></span>5초 전 자동 동기화</div>
+              <span class="vu-demo">화면 예시</span>
+            </div>
+            <span class="phone-notch" aria-hidden="true"></span>
+          </div>
+          <div class="pc-tower" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <div><strong>PC 24시간</strong><small>자동매매 실행 중</small></div>
+            <span class="pulse"></span>
+          </div>
+        </div>
+
+        <div class="viewer-copy">
+          <p class="eyebrow">PC + MOBILE VIEWER</p>
+          <h2>PC는 24시간,<br />확인은 <span class="grad">폰에서</span></h2>
+          <p class="lead">매매는 PC 프로그램이 하고, 폰은 결과만 봅니다. 주문 버튼은 폰에 없습니다.</p>
+
+          <ul class="check-list">
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+              <div><strong>Windows PC 24시간 무인 가동</strong><p>절전 방지 설정과 자동 재시작 안내로 장 시간에도 끊기지 않게 운영합니다.</p></div>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg></span>
+              <div><strong>5초 동기화</strong><p>총자산 · 손익 · 승률 · 보유종목 · 거래기록이 5초마다 자동으로 갱신됩니다.</p></div>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span>
+              <div><strong>휴대폰은 조회 전용 뷰어</strong><p>매수·매도 주문 기능이 없어, 폰을 잃어버려도 계좌가 조작될 일이 없습니다.</p></div>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+              <div><strong>거래소 API 키는 PC에만 보관</strong><p>폰 뷰어는 화면만 받습니다. 민감한 키는 휴대폰으로 전송되지 않습니다.</p></div>
+            </li>
+          </ul>
+
+          <div class="safety-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8 7 10 4-2 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <p><strong>본인 계좌 · 본인 키로만 실행됩니다.</strong><br />마켓온 트레이드는 자금을 맡지 않습니다. 매매는 고객님 계좌에서, 고객님이 등록한 API 키로만 이뤄집니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 이용권 ================= -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">LICENSE &amp; CONTACT</p>
+          <h2>이용권 <span class="grad">안내</span></h2>
+          <p class="lead">이용 기간을 선택해 문의해 주세요. 요금제는 정리되는 대로 이 페이지에 공개됩니다.</p>
+        </div>
+
+        <div class="plan-grid">
+          <article class="plan-card">
+            <span class="plan-term">1개월</span>
+            <p class="plan-price">요금제 추후 공개</p>
+            <p class="plan-desc">짧게 써 보고 판단하고 싶을 때</p>
+            <div class="plan-actions">
+              <a class="btn btn-small btn-primary" href="tel:01025730260">전화 문의</a>
+              <a class="btn btn-small btn-ghost" href="sms:01025730260">문자 문의</a>
+            </div>
+          </article>
+          <article class="plan-card">
+            <span class="plan-term">3개월</span>
+            <p class="plan-price">요금제 추후 공개</p>
+            <p class="plan-desc">한 분기 동안 규칙을 지켜보며 운영</p>
+            <div class="plan-actions">
+              <a class="btn btn-small btn-primary" href="tel:01025730260">전화 문의</a>
+              <a class="btn btn-small btn-ghost" href="sms:01025730260">문자 문의</a>
+            </div>
+          </article>
+          <article class="plan-card">
+            <span class="plan-term">6개월</span>
+            <p class="plan-price">요금제 추후 공개</p>
+            <p class="plan-desc">세 시장을 함께 운영하며 기록을 쌓을 때</p>
+            <div class="plan-actions">
+              <a class="btn btn-small btn-primary" href="tel:01025730260">전화 문의</a>
+              <a class="btn btn-small btn-ghost" href="sms:01025730260">문자 문의</a>
+            </div>
+          </article>
+          <article class="plan-card">
+            <span class="plan-term">12개월</span>
+            <p class="plan-price">요금제 추후 공개</p>
+            <p class="plan-desc">길게 운영할수록 유리한 조건으로 상담</p>
+            <div class="plan-actions">
+              <a class="btn btn-small btn-primary" href="tel:01025730260">전화 문의</a>
+              <a class="btn btn-small btn-ghost" href="sms:01025730260">문자 문의</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="price-note">
+          <p>
+            <strong>요금·구성은 상담으로 안내합니다.</strong>
+            현재 페이지에는 금액이 표시되지 않으며, 결제도 이 사이트에서 이뤄지지 않습니다.
+            필요한 시장(주식·업비트·선물)과 이용 기간을 알려주시면 그에 맞춰 안내드립니다.
+          </p>
+          <a class="btn btn-ghost btn-small" href="sms:01025730260?body=%EB%A7%88%EC%BC%93%EC%98%A8%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%93%9C%20%EC%9D%B4%EC%9A%A9%20%EB%AC%B8%EC%9D%98">문자로 문의하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 안전 고지 ================= -->
+    <section class="section notice-section" id="notice">
+      <div class="container">
+        <div class="notice-card">
+          <div class="notice-head">
+            <span class="notice-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8 7 10 4-2 7-5.6 7-10V6l-7-3Z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+            </span>
+            <h2>투자 유의사항</h2>
+          </div>
+          <ul>
+            <li><strong>수익과 원금을 보장하지 않습니다.</strong> AI 분석과 자동매매는 매매를 돕는 도구이며, 투자 결과를 약속하지 않습니다. 모든 투자에는 원금 손실 위험이 있습니다.</li>
+            <li><strong>투자 판단과 API 키 관리의 책임은 사용자 본인에게 있습니다.</strong> 설정한 조건, 주문 금액, 키 보관 및 PC 보안은 사용자가 직접 관리해야 합니다.</li>
+            <li><strong>본 소프트웨어는 본인 계좌에서 실행되는 매매 보조 프로그램입니다.</strong> 자금을 예치받거나 대신 운용하지 않으며, 타인의 계좌를 대신 운용하지 않습니다.</li>
+            <li><strong>과거의 결과가 미래의 수익을 보장하지 않습니다.</strong> 시장 상황, 거래소 정책, 네트워크·PC 환경에 따라 주문이 체결되지 않거나 지연될 수 있습니다.</li>
+          </ul>
+          <p class="notice-foot">본 페이지의 내용은 제품 소개이며 특정 종목·상품의 매수·매도를 권유하는 투자 자문이 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 문의 CTA ================= -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <p class="eyebrow">CONTACT</p>
+            <h2>도입·이용권 문의</h2>
+            <p>전화 한 통이면 설치 환경과 운영 방법까지 안내드립니다.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="cta-phone" href="tel:01025730260">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h2.5l1.6 4-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4 1.6v2.5A2.6 2.6 0 0 1 17.4 19C10.5 18.6 5.4 13.5 5 6.6A2.6 2.6 0 0 1 6.6 3Z"/></svg>
+              010-2573-0260
+            </a>
+            <div class="cta-btns">
+              <a class="btn btn-primary" href="tel:01025730260">전화하기</a>
+              <a class="btn btn-ghost" href="sms:01025730260">문자하기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 푸터 ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="마켓온 트레이드 홈">
+          <img class="brand-mark" src="assets/img/icon-180.png" alt="" width="38" height="38" />
+          <span class="brand-text">
+            <strong>마켓온 트레이드</strong>
+            <small>MARKETON TRADE</small>
+          </span>
+        </a>
+        <p>AI 분석 기반 매매 보조 소프트웨어<br />국내주식 · 업비트 · 바이낸스 선물</p>
+      </div>
+      <div class="footer-links">
+        <h3>바로가기</h3>
+        <a href="#features">핵심기능</a>
+        <a href="#markets">3대 시장</a>
+        <a href="#viewer">폰 뷰어</a>
+        <a href="#pricing">이용권/문의</a>
+        <a href="#notice">투자 유의사항</a>
+      </div>
+      <div class="footer-contact">
+        <h3>문의</h3>
+        <a href="tel:01025730260">전화 010-2573-0260</a>
+        <a href="sms:01025730260">문자 010-2573-0260</a>
+        <p>상담 시간은 문의 시 안내드립니다.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 MARKETON TRADE. All rights reserved.</p>
+      <p>투자 결과에 대한 책임은 투자자 본인에게 있습니다.</p>
+    </div>
+  </footer>
+
+  <!-- ================= 모바일 하단 액션바 ================= -->
+  <nav class="mobile-bar" aria-label="빠른 연락">
+    <a href="tel:01025730260" class="mb-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h2.5l1.6 4-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4 1.6v2.5A2.6 2.6 0 0 1 17.4 19C10.5 18.6 5.4 13.5 5 6.6A2.6 2.6 0 0 1 6.6 3Z"/></svg>
+      <span>전화</span>
+    </a>
+    <a href="sms:01025730260" class="mb-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 20l1-4.4A8 8 0 1 1 21 12Z"/><path d="M8.5 10.5h7M8.5 14h4"/></svg>
+      <span>문자</span>
+    </a>
+    <button type="button" class="mb-item mb-install" id="install-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+      <span>홈 화면 설치</span>
+    </button>
+  </nav>
+
+  <!-- ================= 홈 화면 설치 안내 ================= -->
+  <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-title">
+    <div class="dialog-head">
+      <h2 id="install-title">홈 화면에 설치하기</h2>
+      <button type="button" class="dialog-close" id="install-close" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="dialog-lead">앱처럼 아이콘을 눌러 바로 열 수 있습니다. 브라우저 메뉴에서 추가해 주세요.</p>
+    <div class="install-steps">
+      <div>
+        <h3>안드로이드 · 크롬</h3>
+        <ol>
+          <li>오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li>
+          <li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 선택합니다.</li>
+          <li><b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>아이폰 · 사파리</h3>
+        <ol>
+          <li>아래쪽 <b>공유</b> 버튼을 누릅니다.</li>
+          <li><b>홈 화면에 추가</b>를 선택합니다.</li>
+          <li>오른쪽 위 <b>추가</b>를 누릅니다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="dialog-note">설치가 안 되면 브라우저를 최신 버전으로 업데이트한 뒤 다시 시도해 주세요.</p>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+# 마켓온 트레이드 · MARKETON TRADE 홈페이지
+
+AI 자동매매 소프트웨어 **마켓온 트레이드**의 공식 소개 페이지입니다.
+PC·모바일 공용 반응형 웹이며, 홈 화면에 설치해 앱처럼 쓰는 PWA입니다.
+
+- 도입·이용권 문의 **010-2573-0260** (전화·문자)
+- 국내주식(키움증권) · 코인 현물(업비트) · 코인 선물(바이낸스 선물)
+
+## 구성
+
+```
+marketon-trade/
+├── index.html                # 랜딩 페이지 (히어로 · 핵심기능 · 3대 시장 · 폰 뷰어 · 이용권 · 유의사항 · 문의)
+├── manifest.webmanifest      # PWA 이름·색상·아이콘
+├── sw.js                     # 오프라인 캐시 (v1.0.2)
+├── assets/
+│   ├── css/style.css         # 전체 스타일 (딥네이비 #020B26 · 시안 #00F5C4 · 블루 #00B4FF · 골드 #F5B82E)
+│   ├── js/main.js            # 시작 화면(1.2s) · 모바일 메뉴 · 홈 화면 설치 안내 · 서비스워커 등록
+│   └── img/
+│       ├── icon-192.png · icon-512.png · icon-maskable-512.png
+│       ├── icon-180.png (애플 터치) · favicon.png
+│       └── splash.webp (900px) · splash-small.webp (560px)
+└── scripts/
+    ├── make-assets.py        # 원본 이미지 → 아이콘·스플래시 재생성 (Pillow)
+    └── verify.py             # Playwright 검증 (PC 1440×900 · 모바일 390×844)
+```
+
+## 로컬에서 보기
+
+```bash
+cd marketon-trade
+python3 -m http.server 8123
+# http://127.0.0.1:8123/
+```
+
+`file://`로 열면 서비스워커·매니페스트가 동작하지 않으므로 로컬 서버로 확인하세요.
+
+## 검증
+
+```bash
+python3 scripts/verify.py
+```
+
+- 콘솔 에러·페이지 예외·요청 실패 0건
+- 이미지·매니페스트·아이콘 200 확인
+- 1440 / 390 / 360 / 768 / 320px 가로 넘침 없음
+- `tel:01025730260` · `sms:01025730260` 링크, 섹션 앵커, 모바일 하단 액션바, 시작 화면 1.2초 자동 닫힘
+- 스크린샷: `../work/marketon-preview-desktop.png`, `../work/marketon-preview-mobile.png`
+  (저장소에는 넣지 않습니다. 결과 요약은 `../work/marketon-check.json`)
+
+## 아이콘·스플래시 다시 만들기
+
+원본은 사용자가 준 두 이미지입니다.
+
+- 아이콘 `attachments/2026-12-05/4955-4e3486fa2db14424b318cba65a8e5a84.jpg`
+- 시작 화면 `attachments/2026-12-05/4954-f870b23c6d734101bf0a6dc1848302d1.jpg`
+
+```bash
+python3 scripts/make-assets.py
+```
+
+둥근 모서리 밖의 흰 여백은 딥네이비로 채워 아이콘이 캔버스를 꽉 채우게 했고,
+마스커블 아이콘은 안드로이드 원형 마스크에서도 로고가 잘리지 않도록 80% 크기로 배치했습니다.
+
+## 배포
+
+정적 파일만 있으므로 어디든 올릴 수 있습니다.
+
+- **GitHub Pages**: 저장소 → Settings → Pages → Source `Deploy from a branch` → `main` / `root`
+- **Netlify / Vercel**: 빌드 명령 없이 루트 디렉터리를 그대로 배포
+- 배포 후 HTTPS 주소에서 접속하면 안드로이드 크롬은 설치 배너, 아이폰 사파리는
+  `공유 → 홈 화면에 추가`로 앱처럼 설치됩니다.
+
+## 아직 정해지지 않은 것
+
+- **이용권 요금**: 사장님 지시에 따라 금액은 넣지 않았습니다. 카드 틀(1·3·6·12개월)만 잡아 두고
+  `요금제 추후 공개` + 전화·문자 문의로 연결했습니다. 요금이 정해지면 `index.html`의
+  `.plan-price`와 `.plan-desc`를 바꾸면 됩니다.
+- 사업자등록번호·주소·이메일은 확인되지 않아 넣지 않았습니다.
