@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="assets/img/icon-180.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preload" href="assets/img/splash-small.webp" as="image" type="image/webp" />
-  <link rel="stylesheet" href="assets/css/style.css?v=1.0.6" />
+  <link rel="stylesheet" href="assets/css/style.css?v=1.0.7" />
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -93,6 +93,11 @@
             </a>
             <a class="btn btn-ghost" href="#markets">
               프로그램 구성 보기
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-history" href="https://moaon-invest-viewer.vercel.app/dashboard?market=kiwoom&amp;tab=long" target="_blank" rel="noopener">
+              <span class="btn-emoji" aria-hidden="true">📊</span>
+              거래내역 확인
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -269,6 +274,21 @@
         <p class="market-note">
           세 프로그램은 <strong>각각 별도로 설치·운영</strong>되며, 같은 아이디로 폰 뷰어 한 곳에서 모두 확인할 수 있습니다.
         </p>
+
+        <div class="history-cta">
+          <div class="history-cta-copy">
+            <span class="history-cta-icon" aria-hidden="true">📊</span>
+            <div>
+              <strong>거래내역·자산 확인</strong>
+              <p>키움 국내주식 장기 매매 기록을 폰 뷰어에서 바로 확인하세요.</p>
+            </div>
+          </div>
+          <a class="btn btn-history" href="https://moaon-invest-viewer.vercel.app/dashboard?market=kiwoom&amp;tab=long" target="_blank" rel="noopener">
+            <span class="btn-emoji" aria-hidden="true">📊</span>
+            거래내역 확인
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -557,6 +577,6 @@
     <p class="dialog-note">설치가 안 되면 브라우저를 최신 버전으로 업데이트한 뒤 다시 시도해 주세요.</p>
   </dialog>
 
-  <script src="assets/js/main.js?v=1.0.6" defer></script>
+  <script src="assets/js/main.js?v=1.0.7" defer></script>
 </body>
 </html>

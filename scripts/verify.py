@@ -107,6 +107,20 @@ def audit(page, errors, width, height, label, shots):
         }"""
     )
 
+    report["history_button"] = page.evaluate(
+        """() => {
+            const VIEWER = 'https://moaon-invest-viewer.vercel.app/dashboard?market=kiwoom&tab=long';
+            return [...document.querySelectorAll('a.btn-history')].map(a => {
+              const r = a.getBoundingClientRect();
+              return {text: a.textContent.replace(/\\s+/g, ' ').trim(), href: a.href, target: a.target,
+                      rel: a.rel, color: getComputedStyle(a).color,
+                      w: Math.round(r.width), h: Math.round(r.height),
+                      visible: r.width > 0 && r.height > 0 && getComputedStyle(a).visibility !== 'hidden',
+                      hrefOk: a.href === VIEWER};
+            });
+        }"""
+    )
+
     report["anchors"] = page.evaluate(
         """() => [...document.querySelectorAll('a[href^="#"]')]
             .map(a => a.getAttribute('href'))

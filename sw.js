@@ -1,11 +1,11 @@
 /* MARKETON TRADE — 오프라인 캐시 (정적 사이트) */
-var CACHE = "marketon-trade-v1.0.6";
+var CACHE = "marketon-trade-v1.0.7";
 var ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./assets/css/style.css?v=1.0.6",
-  "./assets/js/main.js?v=1.0.6",
+  "./assets/css/style.css?v=1.0.7",
+  "./assets/js/main.js?v=1.0.7",
   "./assets/img/splash-small.webp",
   "./assets/img/splash.webp",
   "./assets/img/icon-192.png",
