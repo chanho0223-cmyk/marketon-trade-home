@@ -464,6 +464,19 @@ svg {
   box-shadow: 0 16px 36px rgba(245, 166, 35, 0.4);
 }
 
+.btn-promo {
+  background: linear-gradient(120deg, #35e0b0, #22cfd2);
+  border-color: rgba(140, 245, 220, 0.9);
+  color: #04211b;
+  box-shadow: 0 12px 30px rgba(53, 224, 176, 0.28);
+}
+.btn-promo:hover {
+  background: linear-gradient(120deg, #5cf0c8, #4adfe2);
+  border-color: #b6fff0;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(53, 224, 176, 0.38);
+}
+
 /* ============================== 히어로 ============================== */
 .hero {
   position: relative;
