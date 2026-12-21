@@ -139,6 +139,20 @@ def audit(page, errors, width, height, label, shots):
         }"""
     )
 
+    report["cafe_links"] = page.evaluate(
+        """() => {
+            const CAFE = 'https://cafe.naver.com/marketontrade';
+            return [...document.querySelectorAll('a[href^="https://cafe.naver.com/marketontrade"]')].map(a => {
+              const r = a.getBoundingClientRect();
+              return {text: a.textContent.replace(/\\s+/g, ' ').trim(), href: a.href,
+                      target: a.target, rel: a.rel,
+                      w: Math.round(r.width), h: Math.round(r.height),
+                      visible: r.width > 0 && r.height > 0 && getComputedStyle(a).visibility !== 'hidden',
+                      hrefOk: a.href === CAFE};
+            });
+        }"""
+    )
+
     report["anchors"] = page.evaluate(
         """() => [...document.querySelectorAll('a[href^="#"]')]
             .map(a => a.getAttribute('href'))

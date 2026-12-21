@@ -477,6 +477,20 @@ svg {
   box-shadow: 0 16px 36px rgba(53, 224, 176, 0.38);
 }
 
+/* 네이버 카페 바로가기 (네이버 그린) */
+.btn-cafe {
+  background: linear-gradient(120deg, #16d97a, #03c75a);
+  border-color: rgba(140, 245, 190, 0.9);
+  color: #04211b;
+  box-shadow: 0 12px 30px rgba(3, 199, 90, 0.28);
+}
+.btn-cafe:hover {
+  background: linear-gradient(120deg, #2fe98d, #09d466);
+  border-color: #9cffcb;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(3, 199, 90, 0.38);
+}
+
 /* ============================== 히어로 ============================== */
 .hero {
   position: relative;

@@ -108,6 +108,12 @@ python3 scripts/make-assets.py
 - `전화 문의`·`문자 문의` 버튼과 푸터·CTA의 전화/문자 안내는 그대로 유지
 - 서비스워커 캐시 `marketon-trade-v1.1.3`
 
+## 네이버 카페 가기 버튼 (2026-12-22)
+- 히어로 버튼 줄에 네이버 그린 「☕ 네이버 카페 가기」 버튼(`.btn-cafe`) 추가
+- 문의 CTA 카드 버튼 줄과 푸터 「바로가기」에도 네이버 카페 링크 추가
+- 링크: https://cafe.naver.com/marketontrade (새 창, `target="_blank" rel="noopener noreferrer"`)
+- 서비스워커 캐시 `marketon-trade-v1.1.4`, `style.css?v=1.1.1`
+
 ## 아직 정해지지 않은 것
 
 - **이용권 요금**: 사장님 지시에 따라 금액은 넣지 않았습니다. 카드 틀(1·3·6·12개월)만 잡아 두고
